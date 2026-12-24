@@ -1,9 +1,9 @@
 [package]
 name = "brainpurr"
-version = "2.0.0"
+version = "2.1.0"
 edition = "2024"
 description = "brainpurr interpreter"
-repository = "https://github.com/pommeJedusor/brainpurr"
+repository = "https://tangled.org/pomme.tngl.sh/brainpurr"
 license = "MIT"
 keywords = ["cli", "brainpurr", "brainfuck"]
 categories = ["command-line-utilities"]
