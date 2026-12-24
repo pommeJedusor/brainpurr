@@ -1,4 +1,4 @@
-use std::{fs, path::PathBuf};
+use std::{fs, io, path::PathBuf};
 
 use crate::Error;
 
@@ -114,8 +114,11 @@ pub fn optimize_instructions(mut instructions: Vec<Instruction>) -> Vec<Instruct
     instructions
 }
 
-pub fn parse_file(file_path: &PathBuf) -> Result<Vec<Instruction>, Error> {
-    parse(&fs::read_to_string(file_path)?)
+pub fn parse_file(file_path: &Option<PathBuf>) -> Result<Vec<Instruction>, Error> {
+    match file_path {
+        Some(file_path) => parse(&fs::read_to_string(file_path)?),
+        None => parse(&io::read_to_string(io::stdin())?),
+    }
 }
 
 fn get_instructions(program: &str) -> Vec<Instruction> {

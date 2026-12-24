@@ -6,7 +6,7 @@ use clap::Parser;
 #[command(version, about, long_about = None)]
 pub struct Args {
     /// the path to the brainpurr file
-    pub path: PathBuf,
+    pub path: Option<PathBuf>,
 
     /// shows the array at the end of the program
     #[arg(long)]
